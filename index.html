@@ -3,333 +3,982 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Porumavilla Madhavan | Portfolio</title>
+
+    <meta
+        name="description"
+        content="Portfolio of Porumavilla Madhavan, a B.Tech student specializing in C, Python, data structures, and algorithms."
+    >
+
+    <title>Porumavilla Madhavan | Developer Portfolio</title>
+
     <style>
-        /* CSS Reset & General Settings */
-        * {
+        /* =========================================================
+           RESET & VARIABLES
+        ========================================================= */
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f8fafc;
+            --bg: #020617;
+            --bg-secondary: #0f172a;
+            --card: rgba(15, 23, 42, 0.72);
+            --card-hover: rgba(30, 41, 59, 0.9);
+
+            --text: #f8fafc;
             --text-muted: #94a3b8;
-            --accent-color: #38bdf8;
-            --border-color: #334155;
+
+            --primary: #38bdf8;
+            --primary-dark: #0ea5e9;
+            --secondary: #818cf8;
+
+            --border: rgba(148, 163, 184, 0.15);
+
+            --shadow:
+                0 20px 50px rgba(0, 0, 0, 0.25);
+
+            --radius: 16px;
+            --max-width: 1100px;
+
+            --transition: 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            min-height: 100vh;
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(56, 189, 248, 0.08),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 90% 20%,
+                    rgba(129, 140, 248, 0.08),
+                    transparent 30%
+                ),
+                var(--bg);
+
+            color: var(--text);
+            font-family:
+                Inter,
+                "Segoe UI",
+                Roboto,
+                Helvetica,
+                Arial,
+                sans-serif;
+
             line-height: 1.6;
         }
 
-        /* Navigation Bar */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 10%;
-            background-color: rgba(15, 23, 42, 0.9);
+        a {
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        /* =========================================================
+           UTILITY
+        ========================================================= */
+
+        .container {
+            width: min(90%, var(--max-width));
+            margin-inline: auto;
+        }
+
+        .section {
+            padding: 5rem 0;
+            scroll-margin-top: 90px;
+        }
+
+        .section-title {
+            margin-bottom: 3rem;
+            text-align: center;
+            font-size: clamp(2rem, 5vw, 2.6rem);
+            letter-spacing: -0.03em;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 55px;
+            height: 3px;
+            margin: 0.8rem auto 0;
+            border-radius: 10px;
+            background: linear-gradient(
+                90deg,
+                var(--primary),
+                var(--secondary)
+            );
+        }
+
+        /* =========================================================
+           NAVIGATION
+        ========================================================= */
+
+        .navbar {
             position: sticky;
             top: 0;
-            z-index: 100;
-            -webkit-backdrop-filter: blur(10px);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+
+            border-bottom: 1px solid var(--border);
+
+            background: rgba(2, 6, 23, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .nav-container {
+            min-height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
         .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--accent-color);
+            color: var(--primary);
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: -0.04em;
         }
 
         .nav-links {
-            list-style: none;
             display: flex;
+            align-items: center;
             gap: 2rem;
         }
 
         .nav-links a {
-            color: var(--text-color);
+            position: relative;
+
+            color: var(--text-muted);
             text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s ease;
+            font-size: 0.95rem;
+            font-weight: 600;
+
+            transition: color var(--transition);
+        }
+
+        .nav-links a::after {
+            content: "";
+
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+
+            width: 0;
+            height: 2px;
+
+            background: var(--primary);
+
+            transition: width var(--transition);
         }
 
         .nav-links a:hover {
-            color: var(--accent-color);
+            color: var(--text);
         }
 
-        /* Hero Section */
-        header {
-            padding: 6rem 10% 4rem;
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+            min-height: calc(100vh - 72px);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 6rem 0;
             text-align: center;
         }
 
-        header h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+        .hero-content {
+            max-width: 800px;
         }
 
-        header h1 span {
-            color: var(--accent-color);
+        .hero-badge {
+            display: inline-block;
+
+            margin-bottom: 1.5rem;
+            padding: 0.45rem 1rem;
+
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 999px;
+
+            background: rgba(56, 189, 248, 0.08);
+
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
         }
 
-        header p {
-            font-size: 1.25rem;
-            color: var(--text-muted);
-            max-width: 600px;
+        .hero h1 {
+            margin-bottom: 1.25rem;
+
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.05;
+            letter-spacing: -0.055em;
+        }
+
+        .hero h1 span {
+            display: block;
+
+            background: linear-gradient(
+                90deg,
+                var(--primary),
+                var(--secondary)
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            max-width: 680px;
             margin: 0 auto 2rem;
+
+            color: var(--text-muted);
+            font-size: clamp(1rem, 2vw, 1.2rem);
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
         }
 
         .btn {
-            display: inline-block;
-            padding: 0.75rem 1.75rem;
-            background-color: var(--accent-color);
-            color: #0f172a;
-            font-weight: bold;
-            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            min-width: 150px;
+            padding: 0.8rem 1.4rem;
+
+            border: 1px solid transparent;
+            border-radius: 10px;
+
+            font-weight: 700;
             text-decoration: none;
-            transition: transform 0.2s ease, opacity 0.2s ease;
+
+            transition:
+                transform var(--transition),
+                box-shadow var(--transition),
+                background var(--transition);
+        }
+
+        .btn-primary {
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--primary-dark)
+            );
+
+            color: #00111a;
+
+            box-shadow:
+                0 10px 30px rgba(14, 165, 233, 0.2);
+        }
+
+        .btn-secondary {
+            border-color: var(--border);
+            background: rgba(15, 23, 42, 0.6);
+            color: var(--text);
         }
 
         .btn:hover {
-            opacity: 0.9;
-            transform: translateY(-2px);
+            transform: translateY(-3px);
         }
 
-        /* Container & Sections */
-        .container {
-            padding: 4rem 10%;
+        .btn-primary:hover {
+            box-shadow:
+                0 15px 35px rgba(14, 165, 233, 0.3);
         }
 
-        .section-title {
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            text-align: center;
-            position: relative;
+        .btn-secondary:hover {
+            background: var(--card-hover);
         }
 
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 50px;
-            height: 3px;
-            background-color: var(--accent-color);
-            margin: 0.5rem auto 0;
-            border-radius: 2px;
-        }
+        /* =========================================================
+           SKILLS
+        ========================================================= */
 
-        /* Skills Section */
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
         }
 
         .skill-card {
-            background-color: var(--card-bg);
-            padding: 1.5rem;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            text-align: center;
+            padding: 1.75rem;
+
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+
+            background: var(--card);
+
+            box-shadow: var(--shadow);
+
+            transition:
+                transform var(--transition),
+                border-color var(--transition),
+                background var(--transition);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+
+            border-color: rgba(56, 189, 248, 0.4);
+            background: var(--card-hover);
+        }
+
+        .skill-icon {
+            width: 48px;
+            height: 48px;
+
+            display: grid;
+            place-items: center;
+
+            margin-bottom: 1.25rem;
+
+            border-radius: 12px;
+
+            background: rgba(56, 189, 248, 0.1);
+
+            color: var(--primary);
+            font-size: 1.4rem;
         }
 
         .skill-card h3 {
-            color: var(--accent-color);
             margin-bottom: 0.5rem;
+
+            font-size: 1.15rem;
         }
 
-        /* Projects Section */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .projects-section {
-            margin-top: 4rem;
-        }
-
-        .project-card {
-            background-color: var(--card-bg);
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.3s ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .project-card h3 {
-            color: var(--accent-color);
-            margin-bottom: 0.75rem;
-        }
-
-        .project-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 1rem;
-        }
-
-        .tags {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        .tag {
-            background-color: #334155;
-            color: var(--accent-color);
-            padding: 0.25rem 0.6rem;
-            font-size: 0.8rem;
-            border-radius: 4px;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 2rem 10%;
-            background-color: var(--card-bg);
-            border-top: 1px solid var(--border-color);
+        .skill-card p {
             color: var(--text-muted);
             font-size: 0.9rem;
         }
 
-        footer a {
-            color: var(--accent-color);
+        /* =========================================================
+           PROJECTS
+        ========================================================= */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            position: relative;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            min-height: 240px;
+            padding: 1.75rem;
+
+            overflow: hidden;
+
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+
+            background: var(--card);
+
+            box-shadow: var(--shadow);
+
+            transition:
+                transform var(--transition),
+                border-color var(--transition);
+        }
+
+        .project-card::before {
+            content: "";
+
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 3px;
+
+            background: linear-gradient(
+                90deg,
+                var(--primary),
+                var(--secondary)
+            );
+
+            transform: scaleX(0);
+            transform-origin: left;
+
+            transition: transform var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-number {
+            margin-bottom: 1rem;
+
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+        }
+
+        .project-card h3 {
+            margin-bottom: 0.75rem;
+            font-size: 1.3rem;
+        }
+
+        .project-card p {
+            margin-bottom: 1.5rem;
+
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        code {
+            padding: 0.15rem 0.35rem;
+
+            border-radius: 4px;
+
+            background: rgba(148, 163, 184, 0.1);
+
+            color: var(--primary);
+            font-size: 0.85em;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            padding: 0.3rem 0.65rem;
+
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            border-radius: 999px;
+
+            background: rgba(56, 189, 248, 0.08);
+
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* =========================================================
+           CONTACT
+        ========================================================= */
+
+        .contact-box {
+            max-width: 750px;
+            margin: auto;
+            padding: 3rem 2rem;
+
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(56, 189, 248, 0.08),
+                    rgba(129, 140, 248, 0.08)
+                );
+
+            text-align: center;
+        }
+
+        .contact-box h2 {
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .contact-box p {
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .github-link {
+            color: var(--primary);
+            font-weight: 700;
             text-decoration: none;
+        }
+
+        .github-link:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+            padding: 2rem 1rem;
+
+            border-top: 1px solid var(--border);
+
+            background: var(--bg-secondary);
+
+            color: var(--text-muted);
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        footer p + p {
+            margin-top: 0.4rem;
+        }
+
+        /* =========================================================
+           RESPONSIVE DESIGN
+        ========================================================= */
+
+        @media (max-width: 900px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .nav-container {
+                min-height: auto;
+                padding: 1rem 0;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                gap: 1.1rem;
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 5rem 0;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.4rem, 13vw, 4rem);
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .section {
+                padding: 4rem 0;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-box {
+                padding: 2rem 1.25rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+                animation: none !important;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <!-- Navigation -->
-    <nav>
-        <div class="logo">Madhavan.dev</div>
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+    <!-- =========================================================
+         NAVIGATION
+    ========================================================== -->
+
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container nav-container">
+
+            <a href="#home" class="logo">
+                Madhavan.dev
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+        </div>
     </nav>
 
-    <!-- Hero Header -->
-    <header id="about">
-        <h1>Hi, I'm <span>Porumavilla Madhavan</span></h1>
-        <p>2nd Year B.Tech Student specializing in C and Python programming, Data Structures, and Core Algorithms.</p>
-        <a href="#projects" class="btn">View My Code</a>
-    </header>
 
-    <!-- Main Content Container -->
-    <div class="container">
+    <main>
 
-        <!-- Skills Section -->
-        <section id="skills">
-            <h2 class="section-title">Technical Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <h3>C Programming</h3>
-                    <p>Pointers, Dynamic Allocation, Recursion, Control Structures</p>
-                </div>
-                <div class="skill-card">
-                    <h3>Python</h3>
-                    <p>Data Analytics, Automation, Scripting & Algorithmic Problem Solving</p>
-                </div>
-                <div class="skill-card">
-                    <h3>Web Basics</h3>
-                    <p>HTML5, CSS3, Visual Components & Inputs</p>
-                </div>
-                <div class="skill-card">
-                    <h3>Tools</h3>
-                    <p>Git, GitHub, VS Code</p>
-                </div>
-            </div>
-        </section>
+        <!-- =====================================================
+             HERO
+        ====================================================== -->
 
-        <!-- Projects Section (Built from workspace files) -->
-        <section id="projects" class="projects-section">
-            <h2 class="section-title">Selected C & Web Projects</h2>
-            <div class="projects-grid">
+        <section id="home" class="hero">
+            <div class="container hero-content">
 
-                <div class="project-card">
-                    <div>
-                        <h3>Recursive Algorithms</h3>
-                        <p>Implementation of recursive logic including natural number processing and custom mathematical utility functions (<code>recursive_a_fun</code>, <code>recursive_natural_five</code>).</p>
-                    </div>
-                    <div class="tags">
-                        <span class="tag">C</span>
-                        <span class="tag">Algorithms</span>
-                    </div>
-                </div>
+                <span class="hero-badge">
+                    B.Tech Student • Developer • Problem Solver
+                </span>
 
-                <div class="project-card">
-                    <div>
-                        <h3>Array Utility Suite</h3>
-                        <p>Programs focused on array transformations, element clearing (<code>even_elements_to_zero</code>), reversing arrays, and element summation.</p>
-                    </div>
-                    <div class="tags">
-                        <span class="tag">C</span>
-                        <span class="tag">Data Structures</span>
-                    </div>
-                </div>
+                <h1>
+                    Hi, I'm
+                    <span>Porumavilla Madhavan</span>
+                </h1>
 
-                <div class="project-card">
-                    <div>
-                        <h3>Student Marks & Stats Manager</h3>
-                        <p>A module for calculating student marks, statistics (<code>marks_stats</code>), and dynamic grading routines (<code>student sheet</code>).</p>
-                    </div>
-                    <div class="tags">
-                        <span class="tag">C</span>
-                        <span class="tag">Data Processing</span>
-                    </div>
-                </div>
+                <p class="hero-description">
+                    A 2nd Year B.Tech student passionate about
+                    C programming, Python, Data Structures,
+                    Algorithms, and building practical software.
+                </p>
 
-                <div class="project-card">
-                    <div>
-                        <h3>Calculator & Logic Modules</h3>
-                        <p>Simple arithmetic tools, positive/negative validation, leap year logic, and ternary operator utilities (<code>simple_calculator</code>, <code>check_x_pos_neg</code>).</p>
-                    </div>
-                    <div class="tags">
-                        <span class="tag">C</span>
-                        <span class="tag">CLI Applications</span>
-                    </div>
-                </div>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        View My Projects
+                    </a>
 
-                <div class="project-card">
-                    <div>
-                        <h3>Web Input UI Controls</h3>
-                        <p>Frontend experimentation featuring custom HTML inputs, selection dropdowns, and interactive radio buttons (<code>textinput</code>, <code>selectelements</code>, <code>radiobutton</code>).</p>
-                    </div>
-                    <div class="tags">
-                        <span class="tag">HTML5</span>
-                        <span class="tag">Frontend</span>
-                    </div>
+                    <a href="#contact" class="btn btn-secondary">
+                        Get In Touch
+                    </a>
                 </div>
 
             </div>
         </section>
 
-    </div>
 
-    <!-- Footer -->
-    <footer id="contact">
-        <p>&copy; 2026 Porumavilla Madhavan. Built for GitHub Hosting.</p>
-        <p>Connect with me on <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+        <!-- =====================================================
+             SKILLS
+        ====================================================== -->
+
+        <section id="skills" class="section">
+            <div class="container">
+
+                <h2 class="section-title">
+                    Technical <span>Skills</span>
+                </h2>
+
+                <div class="skills-grid">
+
+                    <article class="skill-card">
+                        <div class="skill-icon">C</div>
+
+                        <h3>C Programming</h3>
+
+                        <p>
+                            Pointers, dynamic memory allocation,
+                            recursion, control structures,
+                            and problem solving.
+                        </p>
+                    </article>
+
+
+                    <article class="skill-card">
+                        <div class="skill-icon">Py</div>
+
+                        <h3>Python</h3>
+
+                        <p>
+                            Data analytics, automation,
+                            scripting, and algorithmic
+                            problem solving.
+                        </p>
+                    </article>
+
+
+                    <article class="skill-card">
+                        <div class="skill-icon">&lt;/&gt;</div>
+
+                        <h3>Web Basics</h3>
+
+                        <p>
+                            HTML5, CSS3, responsive layouts,
+                            forms, inputs, and visual
+                            components.
+                        </p>
+                    </article>
+
+
+                    <article class="skill-card">
+                        <div class="skill-icon">Git</div>
+
+                        <h3>Developer Tools</h3>
+
+                        <p>
+                            Git, GitHub, VS Code, version
+                            control, and development workflow.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =====================================================
+             PROJECTS
+        ====================================================== -->
+
+        <section id="projects" class="section">
+            <div class="container">
+
+                <h2 class="section-title">
+                    Selected <span>Projects</span>
+                </h2>
+
+                <div class="projects-grid">
+
+                    <article class="project-card">
+
+                        <div>
+                            <div class="project-number">
+                                PROJECT 01
+                            </div>
+
+                            <h3>Recursive Algorithms</h3>
+
+                            <p>
+                                Implementation of recursive logic
+                                including natural number processing
+                                and custom mathematical utility
+                                functions such as
+                                <code>recursive_a_fun</code> and
+                                <code>recursive_natural_five</code>.
+                            </p>
+                        </div>
+
+                        <div class="tags">
+                            <span class="tag">C</span>
+                            <span class="tag">Algorithms</span>
+                            <span class="tag">Recursion</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="project-card">
+
+                        <div>
+                            <div class="project-number">
+                                PROJECT 02
+                            </div>
+
+                            <h3>Array Utility Suite</h3>
+
+                            <p>
+                                Programs focused on array
+                                transformations, clearing elements,
+                                reversing arrays, and calculating
+                                element sums.
+                            </p>
+                        </div>
+
+                        <div class="tags">
+                            <span class="tag">C</span>
+                            <span class="tag">Arrays</span>
+                            <span class="tag">Data Structures</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="project-card">
+
+                        <div>
+                            <div class="project-number">
+                                PROJECT 03
+                            </div>
+
+                            <h3>Student Marks & Stats Manager</h3>
+
+                            <p>
+                                A collection of programs for
+                                calculating student marks,
+                                generating statistics, and
+                                implementing grading routines.
+                            </p>
+                        </div>
+
+                        <div class="tags">
+                            <span class="tag">C</span>
+                            <span class="tag">Data Processing</span>
+                            <span class="tag">Statistics</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="project-card">
+
+                        <div>
+                            <div class="project-number">
+                                PROJECT 04
+                            </div>
+
+                            <h3>Calculator & Logic Modules</h3>
+
+                            <p>
+                                Simple arithmetic tools combined
+                                with positive/negative validation,
+                                leap-year checking, and ternary
+                                operator exercises.
+                            </p>
+                        </div>
+
+                        <div class="tags">
+                            <span class="tag">C</span>
+                            <span class="tag">CLI</span>
+                            <span class="tag">Logic</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="project-card">
+
+                        <div>
+                            <div class="project-number">
+                                PROJECT 05
+                            </div>
+
+                            <h3>Web Input UI Controls</h3>
+
+                            <p>
+                                Frontend experiments featuring
+                                text inputs, selection dropdowns,
+                                radio buttons, and basic interactive
+                                HTML controls.
+                            </p>
+                        </div>
+
+                        <div class="tags">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                            <span class="tag">Frontend</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =====================================================
+             CONTACT
+        ====================================================== -->
+
+        <section id="contact" class="section">
+            <div class="container">
+
+                <div class="contact-box">
+
+                    <h2>Let's Connect</h2>
+
+                    <p>
+                        Interested in my projects or want to
+                        connect with me? Check out my GitHub
+                        profile and follow my development journey.
+                    </p>
+
+                    <a
+                        href="https://github.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-primary"
+                    >
+                        Visit GitHub
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+
+    <footer>
+        <p>
+            &copy; 2026 Porumavilla Madhavan.
+            Built with HTML & CSS.
+        </p>
+
+        <p>
+            <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="github-link"
+            >
+                GitHub
+            </a>
+        </p>
     </footer>
 
 </body>
