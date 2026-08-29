@@ -736,5 +736,202 @@ int main() {
 
         if (choice == 1) {
             printf("Name: ");
-            scanf(" %[^
-{
+            scanf(" %[^\n]", contacts[count].name);
+
+            printf("Phone: ");
+            scanf(" %[^\n]", contacts[count].phone);
+
+            count++;
+            printf("Contact saved.\n");
+        }
+
+        else if (choice == 2) {
+            for (int i = 0; i &lt; count; i++) {
+                printf("%d. %s - %s\n",
+                       i + 1,
+                       contacts[i].name,
+                       contacts[i].phone);
+            }
+        }
+
+        else if (choice == 3) {
+            break;
+        }
+
+        else {
+            printf("Invalid choice.\n");
+        }
+    }
+
+    return 0;
+}</code></pre>
+          </div>
+        </article>
+
+        <!-- Advanced Python Project -->
+        <article class="project-card">
+          <span class="tag">PYTHON // ADVANCED</span>
+          <h3>Object-Oriented Bank System</h3>
+          <p>
+            Demonstrates classes, encapsulation, deposits, withdrawals, and
+            transaction validation.
+          </p>
+
+          <div class="code-box">
+            <div class="code-header">
+              <span>bank_system.py</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+
+            <pre><code>class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.__balance = balance
+
+    def deposit(self, amount):
+        if amount &lt;= 0:
+            print("Deposit must be positive.")
+            return
+
+        self.__balance += amount
+        print(f"Deposited: ₹{amount}")
+
+    def withdraw(self, amount):
+        if amount &lt;= 0:
+            print("Amount must be positive.")
+        elif amount &gt; self.__balance:
+            print("Insufficient balance.")
+        else:
+            self.__balance -= amount
+            print(f"Withdrawn: ₹{amount}")
+
+    def show_balance(self):
+        print(f"{self.owner}'s balance: ₹{self.__balance}")
+
+
+account = BankAccount("Madhavan", 1000)
+
+account.show_balance()
+account.deposit(500)
+account.withdraw(250)
+account.show_balance()</code></pre>
+          </div>
+        </article>
+
+        <!-- Advanced C Project -->
+        <article class="project-card">
+          <span class="tag">C // ADVANCED</span>
+          <h3>Linked List Data Structure</h3>
+          <p>
+            Implements a dynamic linked list using pointers and structures.
+          </p>
+
+          <div class="code-box">
+            <div class="code-header">
+              <span>linked_list.c</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+
+            <pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct Node {
+    int data;
+    struct Node* next;
+};
+
+void printList(struct Node* head) {
+    while (head != NULL) {
+        printf("%d -&gt; ", head-&gt;data);
+        head = head-&gt;next;
+    }
+
+    printf("NULL\n");
+}
+
+int main() {
+    struct Node* first = NULL;
+    struct Node* second = NULL;
+    struct Node* third = NULL;
+
+    first = malloc(sizeof(struct Node));
+    second = malloc(sizeof(struct Node));
+    third = malloc(sizeof(struct Node));
+
+    first-&gt;data = 10;
+    first-&gt;next = second;
+
+    second-&gt;data = 20;
+    second-&gt;next = third;
+
+    third-&gt;data = 30;
+    third-&gt;next = NULL;
+
+    printList(first);
+
+    free(first);
+    free(second);
+    free(third);
+
+    return 0;
+}</code></pre>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container contact">
+      <h2 class="section-title">Connect With Me</h2>
+
+      <p>
+        I am open to learning opportunities, collaborations, coding projects,
+        and conversations about web development and game graphics.
+      </p>
+
+      <div class="contact-links">
+        <a href="mailto:madhavan.p-29@scds.saiuniversity.edu.in">
+          Email Me
+        </a>
+
+        <a href="https://github.com/madhav1-007" target="_blank">
+          GitHub
+        </a>
+
+        <a href="https://github.com/madhav1-007" target="_blank">
+          My Projects
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>
+      Designed and coded by <span>Porumavilla Madhavan</span> © 2026
+    </p>
+  </footer>
+
+  <script>
+    function copyCode(button) {
+      const code = button
+        .closest(".code-box")
+        .querySelector("code")
+        .innerText;
+
+      navigator.clipboard.writeText(code);
+
+      const originalText = button.innerText;
+      button.innerText = "Copied!";
+
+      setTimeout(() => {
+        button.innerText = originalText;
+      }, 1500);
+    }
+  </script>
+
+</body>
+</html>
