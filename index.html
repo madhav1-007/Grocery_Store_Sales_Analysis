@@ -1,0 +1,496 @@
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap");
+
+  :root {
+    --black: #050505;
+    --dark: #0b0b0b;
+    --panel: rgba(18, 12, 14, 0.9);
+    --red: #e50914;
+    --bright-red: #ff2633;
+    --deep-red: #740009;
+    --white: #f5f5f5;
+    --gray: #a7a7a7;
+    --line: rgba(255, 35, 45, 0.3);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.92)),
+      radial-gradient(circle at center, #390006, #050505 65%);
+    background-attachment: fixed;
+    color: var(--white);
+    font-family: "Rajdhani", sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.15;
+    background-image:
+      linear-gradient(30deg, transparent 48%, var(--red) 49%, transparent 50%),
+      linear-gradient(150deg, transparent 48%, var(--red) 49%, transparent 50%),
+      linear-gradient(90deg, transparent 48%, var(--red) 49%, transparent 50%);
+    background-size: 150px 150px;
+    mask-image: radial-gradient(circle, black, transparent 70%);
+    z-index: -1;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .container {
+    width: min(1150px, 90%);
+    margin: auto;
+  }
+
+  .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 18px 0;
+    background: rgba(0, 0, 0, 0.88);
+    border-bottom: 1px solid var(--red);
+    box-shadow: 0 0 25px rgba(229, 9, 20, 0.2);
+  }
+
+  .nav-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    color: var(--red);
+    font-family: "Orbitron", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .logo span {
+    color: white;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--gray);
+    font-family: "Orbitron", sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 0.3s;
+  }
+
+  .nav-links a:hover {
+    color: var(--bright-red);
+    text-shadow: 0 0 12px var(--red);
+  }
+
+  .menu-btn {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: var(--red);
+    font-size: 1.5rem;
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 100px;
+    position: relative;
+  }
+
+  .hero::after {
+    content: "SYSTEM ONLINE";
+    position: absolute;
+    right: 5%;
+    bottom: 10%;
+    color: var(--red);
+    font-family: "Orbitron", sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    animation: blink 1.5s infinite;
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 65px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 8px 15px;
+    border-left: 3px solid var(--red);
+    background: rgba(229, 9, 20, 0.1);
+    color: var(--bright-red);
+    font-family: "Orbitron", sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    margin: 22px 0;
+    font-family: "Orbitron", sans-serif;
+    font-size: clamp(2.5rem, 7vw, 5.2rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .gradient-text {
+    color: var(--red);
+    text-shadow:
+      0 0 8px rgba(255, 38, 51, 0.8),
+      0 0 25px rgba(229, 9, 20, 0.5);
+  }
+
+  .hero-description {
+    max-width: 650px;
+    color: var(--gray);
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 22px;
+    border: 1px solid var(--red);
+    font-family: "Orbitron", sans-serif;
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: 0.3s;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: white;
+    box-shadow: 0 0 25px rgba(229, 9, 20, 0.35);
+  }
+
+  .btn-outline {
+    color: var(--bright-red);
+    background: transparent;
+  }
+
+  .btn:hover {
+    background: var(--bright-red);
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px rgba(255, 38, 51, 0.6);
+  }
+
+  .hero-card,
+  .glass-card,
+  .skill,
+  .project-card {
+    background: linear-gradient(
+      145deg,
+      rgba(50, 10, 14, 0.9),
+      rgba(10, 10, 10, 0.95)
+    );
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    box-shadow:
+      0 0 0 1px rgba(255, 0, 0, 0.04),
+      0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero-card {
+    padding: 25px;
+    transform: rotate(2deg);
+    position: relative;
+  }
+
+  .hero-card::before {
+    content: "M-007";
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    color: var(--red);
+    font-family: "Orbitron", sans-serif;
+    font-size: 0.65rem;
+  }
+
+  .code-window {
+    background: #030303;
+    border: 1px solid var(--deep-red);
+  }
+
+  .window-top {
+    display: flex;
+    gap: 7px;
+    padding: 13px;
+    background: #160507;
+    border-bottom: 1px solid var(--deep-red);
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .red {
+    background: var(--red);
+    box-shadow: 0 0 8px var(--red);
+  }
+
+  .yellow {
+    background: #8b6500;
+  }
+
+  .green {
+    background: #23742a;
+  }
+
+  .code {
+    padding: 25px;
+    color: #ddd;
+    font-family: Consolas, monospace;
+    font-size: 0.9rem;
+  }
+
+  .purple,
+  .blue,
+  .cyan {
+    color: var(--bright-red);
+  }
+
+  .green-text {
+    color: #f08a8a;
+  }
+
+  section {
+    padding: 100px 0;
+  }
+
+  .section-title {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .section-title h2 {
+    font-family: "Orbitron", sans-serif;
+    font-size: 2.3rem;
+    text-transform: uppercase;
+  }
+
+  .section-title p {
+    color: var(--gray);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+
+  .glass-card,
+  .skill,
+  .project-card {
+    padding: 28px;
+  }
+
+  .glass-card h3,
+  .project-card h3 {
+    color: var(--bright-red);
+    font-family: "Orbitron", sans-serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .glass-card p,
+  .project-card p,
+  .skill span {
+    color: var(--gray);
+  }
+
+  .education-item {
+    border-left: 2px solid var(--red);
+    padding-left: 18px;
+    margin-top: 20px;
+  }
+
+  .gpa {
+    color: var(--bright-red) !important;
+    font-weight: bold;
+  }
+
+  .skills,
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .skill {
+    text-align: center;
+    transition: 0.3s;
+  }
+
+  .skill:hover,
+  .project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--bright-red);
+    box-shadow: 0 0 25px rgba(229, 9, 20, 0.25);
+  }
+
+  .skill i,
+  .project-icon {
+    color: var(--red);
+    font-size: 2rem;
+    margin-bottom: 12px;
+    text-shadow: 0 0 15px rgba(229, 9, 20, 0.6);
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+  }
+
+  .project-card p {
+    flex-grow: 1;
+    margin: 12px 0 18px;
+  }
+
+  .tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 20px;
+  }
+
+  .tech span {
+    padding: 5px 9px;
+    border: 1px solid var(--deep-red);
+    color: #ff8990;
+    font-size: 0.75rem;
+  }
+
+  .project-link,
+  .contact-details a {
+    color: var(--bright-red);
+    font-family: "Orbitron", sans-serif;
+    font-size: 0.75rem;
+    font-weight: bold;
+  }
+
+  .contact-box {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+  }
+
+  .contact-details {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 25px;
+  }
+
+  footer {
+    padding: 25px;
+    border-top: 1px solid var(--deep-red);
+    color: var(--gray);
+    text-align: center;
+  }
+
+  @keyframes blink {
+    0%, 45% {
+      opacity: 1;
+    }
+
+    46%, 100% {
+      opacity: 0.25;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .hero-content,
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero {
+      text-align: center;
+    }
+
+    .buttons {
+      justify-content: center;
+    }
+
+    .hero-card {
+      max-width: 500px;
+      margin: auto;
+    }
+  }
+
+  @media (max-width: 650px) {
+    .menu-btn {
+      display: block;
+    }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 70px;
+      left: 0;
+      width: 100%;
+      padding: 20px;
+      flex-direction: column;
+      text-align: center;
+      background: #080808;
+      border-bottom: 1px solid var(--red);
+    }
+
+    .nav-links.active {
+      display: flex;
+    }
+
+    .hero h1 {
+      font-size: 2.7rem;
+    }
+
+    .hero::after {
+      display: none;
+    }
+  }
+</style>
