@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: grocery-store-sales-analysis
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python src/preprocessing/clean_data.py && python src/database/create_database.py
+    startCommand: gunicorn backend.app:app
