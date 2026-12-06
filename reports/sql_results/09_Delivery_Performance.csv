@@ -1,0 +1,4 @@
+channel,average_delivery_days,minimum_delivery_days,maximum_delivery_days
+Discount,3.0,1,5
+Retail,3.0,1,5
+E-commerce,3.01,1,5
