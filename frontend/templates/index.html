@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Grocery Analytics | Sales Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">G</div>
+            <div>
+                <h2>Grocery<span>Analytics</span></h2>
+                <small>Retail Intelligence</small>
+            </div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav>
+            <a href="#overview" class="nav-link active">
+                <i data-lucide="layout-dashboard"></i>
+                Overview
+            </a>
+
+            <a href="#sales" class="nav-link">
+                <i data-lucide="chart-no-axes-combined"></i>
+                Sales Analytics
+            </a>
+
+            <a href="#products" class="nav-link">
+                <i data-lucide="shopping-basket"></i>
+                Products
+            </a>
+
+            <a href="#inventory" class="nav-link">
+                <i data-lucide="package"></i>
+                Inventory
+            </a>
+
+            <a href="#regions" class="nav-link">
+                <i data-lucide="map-pin"></i>
+                Regional Analysis
+            </a>
+
+            <a href="#records" class="nav-link">
+                <i data-lucide="table"></i>
+                Sales Records
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="database-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>Database Connected</strong>
+                    <small>SQLite Database</small>
+                </div>
+            </div>
+            <p>Grocery Store Analytics</p>
+            <small>Sales Intelligence Platform</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Dashboard / Overview</p>
+                <h1>Sales Overview</h1>
+                <p class="subtitle">
+                    Monitor grocery store performance and business insights.
+                </p>
+            </div>
+
+            <div class="header-right">
+                <span class="live-indicator">
+                    <span class="status-dot"></span>
+                    Live Data
+                </span>
+
+                <button class="refresh-btn" onclick="loadDashboard()">
+                    ↻ Refresh
+                </button>
+            </div>
+        </header>
+
+
+        <!-- OVERVIEW -->
+        <section id="overview">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Business Overview</h2>
+                    <p>Key performance indicators</p>
+                </div>
+            </div>
+
+            <div class="kpi-grid">
+
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <span>Total Revenue</span>
+                        <div class="kpi-icon purple">₹</div>
+                    </div>
+                    <h2 id="totalRevenue">Loading...</h2>
+                    <small>Overall generated revenue</small>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <span>Units Sold</span>
+                        <div class="kpi-icon green">↗</div>
+                    </div>
+                    <h2 id="totalUnits">Loading...</h2>
+                    <small>Total quantity sold</small>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <span>Total Products</span>
+                        <div class="kpi-icon orange">▦</div>
+                    </div>
+                    <h2 id="totalProducts">Loading...</h2>
+                    <small>Unique grocery products</small>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-top">
+                        <span>Categories</span>
+                        <div class="kpi-icon blue">◇</div>
+                    </div>
+                    <h2 id="totalCategories">Loading...</h2>
+                    <small>Product categories</small>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SALES ANALYTICS -->
+        <section id="sales">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Sales Analytics</h2>
+                    <p>Understand revenue and sales patterns</p>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+
+                <div class="chart-card large">
+                    <h3>Monthly Revenue Trend</h3>
+                    <p>Revenue generated across months</p>
+                    <div class="chart-container">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Category Revenue</h3>
+                    <p>Revenue distribution by category</p>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Sales Channel Analysis</h3>
+                    <p>Revenue contribution by channel</p>
+                    <div class="chart-container">
+                        <canvas id="channelChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Promotion Performance</h3>
+                    <p>Promotional versus regular sales</p>
+                    <div class="chart-container">
+                        <canvas id="promotionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Weekday Sales</h3>
+                    <p>Sales performance across weekdays</p>
+                    <div class="chart-container">
+                        <canvas id="weekdayChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- PRODUCTS -->
+        <section id="products">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Top Selling Products</h2>
+                    <p>Products ranked by units sold</p>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>SKU</th>
+                            <th>Brand</th>
+                            <th>Category</th>
+                            <th>Units Sold</th>
+                            <th>Revenue</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productTable">
+                        <tr>
+                            <td colspan="6">Loading products...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- INVENTORY -->
+        <section id="inventory">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Inventory Analysis</h2>
+                    <p>Available stock by category</p>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="chart-card large">
+                    <h3>Average Available Stock</h3>
+                    <div class="chart-container">
+                        <canvas id="inventoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- REGIONS -->
+        <section id="regions">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Regional Performance</h2>
+                    <p>Compare grocery sales across regions</p>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Region</th>
+                            <th>Total Revenue</th>
+                            <th>Units Sold</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="regionTable">
+                        <tr>
+                            <td colspan="3">Loading regions...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- SALES RECORDS -->
+        <section id="records">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Sales Records</h2>
+                    <p>Explore the latest sales records</p>
+                </div>
+            </div>
+
+            <div class="table-card">
+
+                <div class="search-container">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by SKU or brand..."
+                    >
+
+                    <button onclick="searchProducts()">Search</button>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>SKU</th>
+                            <th>Brand</th>
+                            <th>Category</th>
+                            <th>Channel</th>
+                            <th>Units Sold</th>
+                            <th>Revenue</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="salesTable">
+                        <tr>
+                            <td colspan="7">Loading records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            <p>Grocery Store Sales Analysis</p>
+            <small>
+                Powered by Python, Flask, SQLite and Chart.js
+            </small>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
