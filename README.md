@@ -1,16 +1,31 @@
 # Grocery Store Sales Analysis
 
-Flask-based grocery sales analytics dashboard using SQLite and Chart.js.
+## Project Overview
+A data analytics web application developed using Python, Flask, SQL and data visualization techniques to analyze grocery store sales and generate meaningful business insights.
 
-## Deploy on Render
+## Technologies Used
+- Python
+- Flask
+- SQL
+- Pandas and NumPy
+- Matplotlib / Seaborn
+- HTML, CSS and JavaScript
 
-This repository includes the original raw dataset. During the Render build, the
-application cleans the dataset and creates the SQLite database automatically.
+## Features
+- Grocery sales analysis
+- Interactive dashboard
+- Sales performance visualization
+- Product and category analysis
+- Business insights and reporting
 
-Render configuration is provided in `render.yaml`.
+## Live Website
+https://grocery-store-sales-analysis.onrender.com
 
-- Build command: `pip install -r requirements.txt && python src/preprocessing/clean_data.py && python src/database/create_database.py`
-- Start command: `gunicorn backend.app:app`
+## GitHub Repository
+https://github.com/madhav1-007/Grocery_Store_Sales_Analysis
 
-The generated SQLite database and cleaned CSV are intentionally excluded from
-Git because they are recreated during deployment.
+## Deployment
+Deployed using Render.
+
+## Author
+Madhav
