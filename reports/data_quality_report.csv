@@ -1,0 +1,15 @@
+Column,Missing Values,Unique Values
+date,0,1076
+sku,0,30
+brand,0,14
+segment,0,13
+category,0,5
+channel,0,3
+region,0,3
+pack_type,0,3
+price_unit,0,751
+promotion_flag,0,2
+delivery_days,0,5
+stock_available,0,355
+delivered_qty,0,321
+units_sold,0,135

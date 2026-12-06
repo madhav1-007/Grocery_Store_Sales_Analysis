@@ -1,0 +1,5 @@
+Operation,Records Before,Records After,Records Removed
+Duplicate removal,190757,190757,0
+Invalid or missing dates,190757,190757,0
+Invalid negative values,190757,190754,3
+Final cleaning result,190757,190754,3
